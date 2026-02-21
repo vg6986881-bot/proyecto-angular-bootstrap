@@ -1,0 +1,20 @@
+<div class="container mt-4">
+
+  <form (submit)="agregarProducto(nuevoProducto.value); nuevoProducto.value=''">
+
+    <div class="input-group">
+      <input class="form-control" #nuevoProducto placeholder="Nuevo producto">
+      <button class="btn btn-success">Agregar</button>
+    </div>
+
+  </form>
+
+  <ul class="list-group mt-4">
+    <li class="list-group-item d-flex justify-content-between"
+        *ngFor="let item of productos; let i = index">
+      {{ item }}
+      <button class="btn btn-danger btn-sm" (click)="eliminarProducto(i)">X</button>
+    </li>
+  </ul>
+
+</div>
